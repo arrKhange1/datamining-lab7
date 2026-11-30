@@ -1,0 +1,1260 @@
+{
+  "dataset": "ml-latest-small",
+  "k": 10,
+  "models": [
+    "popular",
+    "content",
+    "svd",
+    "als"
+  ],
+  "split": "последние 20% оценок каждого пользователя по времени",
+  "relevance": "оценка 4 и выше",
+  "short_max": 30,
+  "active_min": 100,
+  "eda": {
+    "n_ratings": 100836,
+    "n_users": 610,
+    "n_catalog": 9742,
+    "n_rated": 9724,
+    "n_tags": 3683,
+    "n_tagged_movies": 1572,
+    "sparsity": 0.9830003169443864,
+    "rating_mean": 3.501556983616962,
+    "rating_median": 3.5,
+    "ratings_per_user_min": 20,
+    "ratings_per_user_median": 70.5,
+    "ratings_per_user_mean": 165.30491803278687,
+    "ratings_per_user_max": 2698,
+    "ratings_per_movie_median": 3.0,
+    "ratings_per_movie_max": 329,
+    "time_min": "1996-03-29",
+    "time_max": "2018-09-24",
+    "users_within_one_day": 362,
+    "users_over_a_year": 86,
+    "top10pct_movies_rating_share": 0.6002221428854774,
+    "n_train": 80896,
+    "n_test": 19940,
+    "n_train_movies": 8243,
+    "n_eval_users": 589,
+    "n_test_without_positive": 21,
+    "segments": {
+      "short": 152,
+      "middle": 232,
+      "active": 205
+    },
+    "same_second_boundary": 118,
+    "unreachable_relevant": 618,
+    "relevant_test": 9231,
+    "mean_relevant_per_eval_user": 15.6723259762309
+  },
+  "metrics": {
+    "popular": {
+      "all": {
+        "5": {
+          "precision": 0.06791171477079797,
+          "recall": 0.031187399066102663,
+          "map": 0.046891152612714586,
+          "ndcg": 0.07300724340451428,
+          "coverage": 0.006914958146305957,
+          "diversity": 0.7847438488694854,
+          "top100_share": 0.999320882852292,
+          "users": 589.0
+        },
+        "10": {
+          "precision": 0.05551782682512734,
+          "recall": 0.04854827753377514,
+          "map": 0.036209722334510114,
+          "ndcg": 0.07090911549678365,
+          "coverage": 0.011888875409438312,
+          "diversity": 0.7925964362410316,
+          "top100_share": 0.9974533106960951,
+          "users": 589.0
+        },
+        "20": {
+          "precision": 0.04702886247877759,
+          "recall": 0.08380357358915848,
+          "map": 0.03264563205148281,
+          "ndcg": 0.07861247318478735,
+          "coverage": 0.01989566905252942,
+          "diversity": 0.7977329304250491,
+          "top100_share": 0.9912563667232598,
+          "users": 589.0
+        }
+      },
+      "short": {
+        "5": {
+          "precision": 0.043421052631578944,
+          "recall": 0.05559210526315789,
+          "map": 0.031440058479532164,
+          "ndcg": 0.053554412398615595,
+          "coverage": 0.0019410408831736017,
+          "diversity": 0.7932409147869673,
+          "top100_share": 1.0,
+          "users": 152.0
+        },
+        "10": {
+          "precision": 0.028289473684210524,
+          "recall": 0.07017543859649122,
+          "map": 0.035024540517961576,
+          "ndcg": 0.06125290233144174,
+          "coverage": 0.003275506490355453,
+          "diversity": 0.7995967348927875,
+          "top100_share": 1.0,
+          "users": 152.0
+        },
+        "20": {
+          "precision": 0.023684210526315787,
+          "recall": 0.13037280701754386,
+          "map": 0.04083941982896327,
+          "ndcg": 0.08248099416137432,
+          "coverage": 0.0050952323183307046,
+          "diversity": 0.7915298251110231,
+          "top100_share": 1.0,
+          "users": 152.0
+        }
+      },
+      "active": {
+        "5": {
+          "precision": 0.1053658536585366,
+          "recall": 0.016377346881684615,
+          "map": 0.07523577235772357,
+          "ndcg": 0.10847028641035285,
+          "coverage": 0.006914958146305957,
+          "diversity": 0.7783795973674024,
+          "top100_share": 0.9980487804878049,
+          "users": 205.0
+        },
+        "10": {
+          "precision": 0.0897560975609756,
+          "recall": 0.028133453097644937,
+          "map": 0.05061633759194734,
+          "ndcg": 0.09555090711005818,
+          "coverage": 0.011888875409438312,
+          "diversity": 0.7950090647082517,
+          "top100_share": 0.9926829268292683,
+          "users": 205.0
+        },
+        "20": {
+          "precision": 0.07902439024390244,
+          "recall": 0.04790912291536273,
+          "map": 0.03537001204464034,
+          "ndcg": 0.08874848616866446,
+          "coverage": 0.01989566905252942,
+          "diversity": 0.8062184267023803,
+          "top100_share": 0.9748780487804879,
+          "users": 205.0
+        }
+      },
+      "middle": {
+        "5": {
+          "precision": 0.050862068965517246,
+          "recall": 0.02828457732409104,
+          "map": 0.0319683908045977,
+          "ndcg": 0.05441632313166812,
+          "coverage": 0.0029115613247604026,
+          "diversity": 0.7848003899835796,
+          "top100_share": 1.0,
+          "users": 232.0
+        },
+        "10": {
+          "precision": 0.04310344827586207,
+          "recall": 0.05241771946426585,
+          "map": 0.02425623745666849,
+          "ndcg": 0.05546160308476078,
+          "coverage": 0.0044886570423389545,
+          "diversity": 0.7858781852460012,
+          "top100_share": 1.0,
+          "users": 232.0
+        },
+        "20": {
+          "precision": 0.03405172413793103,
+          "recall": 0.08500977577456172,
+          "map": 0.024869969806765896,
+          "ndcg": 0.06712153417558034,
+          "coverage": 0.006429697925512556,
+          "diversity": 0.7942990738340103,
+          "top100_share": 1.0,
+          "users": 232.0
+        }
+      }
+    },
+    "content": {
+      "all": {
+        "5": {
+          "precision": 0.006112054329371818,
+          "recall": 0.0043236845392713,
+          "map": 0.00389926428975665,
+          "ndcg": 0.006502871564687472,
+          "coverage": 0.050224432852116946,
+          "diversity": 0.2211538192989806,
+          "top100_share": 0.01867572156196944,
+          "users": 589.0
+        },
+        "10": {
+          "precision": 0.005263157894736842,
+          "recall": 0.007312327877083359,
+          "map": 0.0037388498127038025,
+          "ndcg": 0.007509708880599808,
+          "coverage": 0.07594322455416717,
+          "diversity": 0.2541787359133143,
+          "top100_share": 0.014091680814940579,
+          "users": 589.0
+        },
+        "20": {
+          "precision": 0.003904923599320883,
+          "recall": 0.010165606129021173,
+          "map": 0.0036609452056870413,
+          "ndcg": 0.008191310029881469,
+          "coverage": 0.1113672206720854,
+          "diversity": 0.28994123356959567,
+          "top100_share": 0.010865874363327675,
+          "users": 589.0
+        }
+      },
+      "short": {
+        "5": {
+          "precision": 0.003947368421052633,
+          "recall": 0.010087719298245612,
+          "map": 0.00844298245614035,
+          "ndcg": 0.01025625002952506,
+          "coverage": 0.03712240689069513,
+          "diversity": 0.23408058498519024,
+          "top100_share": 0.02631578947368421,
+          "users": 152.0
+        },
+        "10": {
+          "precision": 0.004605263157894737,
+          "recall": 0.017982456140350878,
+          "map": 0.00965173350041771,
+          "ndcg": 0.013933674104793506,
+          "coverage": 0.061991993206356906,
+          "diversity": 0.2697852269562796,
+          "top100_share": 0.024342105263157894,
+          "users": 152.0
+        },
+        "20": {
+          "precision": 0.0036184210526315794,
+          "recall": 0.023355263157894737,
+          "map": 0.010155085068010765,
+          "ndcg": 0.016076119320414466,
+          "coverage": 0.09183549678515104,
+          "diversity": 0.3136776375747983,
+          "top100_share": 0.016776315789473684,
+          "users": 152.0
+        }
+      },
+      "active": {
+        "5": {
+          "precision": 0.011707317073170733,
+          "recall": 0.003175508282730732,
+          "map": 0.003934959349593496,
+          "ndcg": 0.008778872819490654,
+          "coverage": 0.02195802499090137,
+          "diversity": 0.23173964382500967,
+          "top100_share": 0.011707317073170733,
+          "users": 205.0
+        },
+        "10": {
+          "precision": 0.00878048780487805,
+          "recall": 0.004110259781679194,
+          "map": 0.0025805265195509098,
+          "ndcg": 0.008121880210556503,
+          "coverage": 0.036394516559505034,
+          "diversity": 0.25366830128618745,
+          "top100_share": 0.007804878048780489,
+          "users": 205.0
+        },
+        "20": {
+          "precision": 0.005853658536585367,
+          "recall": 0.004940637123327173,
+          "map": 0.0017613774715639855,
+          "ndcg": 0.006992383270266846,
+          "coverage": 0.0581099114400097,
+          "diversity": 0.28922464235237016,
+          "top100_share": 0.006097560975609756,
+          "users": 205.0
+        }
+      },
+      "middle": {
+        "5": {
+          "precision": 0.0025862068965517245,
+          "recall": 0.0015618002686968208,
+          "map": 0.0008908045977011495,
+          "ndcg": 0.002032639737575553,
+          "coverage": 0.029600873468397428,
+          "diversity": 0.20333070545355025,
+          "top100_share": 0.019827586206896553,
+          "users": 232.0
+        },
+        "10": {
+          "precision": 0.002586206896551724,
+          "recall": 0.00315096780614022,
+          "map": 0.0008884099616858237,
+          "ndcg": 0.0027599768257784065,
+          "coverage": 0.04622103603057139,
+          "diversity": 0.24440482410309994,
+          "top100_share": 0.01293103448275862,
+          "users": 232.0
+        },
+        "20": {
+          "precision": 0.002370689655172414,
+          "recall": 0.006140997412549137,
+          "map": 0.001084661267850923,
+          "ndcg": 0.004084796984881391,
+          "coverage": 0.07691374499575397,
+          "diversity": 0.2750229912883043,
+          "top100_share": 0.01120689655172414,
+          "users": 232.0
+        }
+      }
+    },
+    "svd": {
+      "all": {
+        "5": {
+          "precision": 0.03429541595925298,
+          "recall": 0.014346065689937484,
+          "map": 0.019510941331824187,
+          "ndcg": 0.03429526273751027,
+          "coverage": 0.019410408831736017,
+          "diversity": 0.7983914760018327,
+          "top100_share": 0.34906621392190157,
+          "users": 589.0
+        },
+        "10": {
+          "precision": 0.027334465195246183,
+          "recall": 0.021724703532012623,
+          "map": 0.014711955901017263,
+          "ndcg": 0.03324899156498806,
+          "coverage": 0.028630353026810627,
+          "diversity": 0.8078084248853914,
+          "top100_share": 0.3186757215619695,
+          "users": 589.0
+        },
+        "20": {
+          "precision": 0.024193548387096774,
+          "recall": 0.03847886108902437,
+          "map": 0.012972739430219926,
+          "ndcg": 0.037396535606689374,
+          "coverage": 0.04015528327065389,
+          "diversity": 0.8135049239474671,
+          "top100_share": 0.2922750424448217,
+          "users": 589.0
+        }
+      },
+      "short": {
+        "5": {
+          "precision": 0.019736842105263157,
+          "recall": 0.025109649122807016,
+          "map": 0.013943713450292397,
+          "ndcg": 0.026128428543094852,
+          "coverage": 0.00946257430547131,
+          "diversity": 0.7955686090225564,
+          "top100_share": 0.40131578947368424,
+          "users": 152.0
+        },
+        "10": {
+          "precision": 0.01578947368421053,
+          "recall": 0.03870614035087719,
+          "map": 0.016101582080200502,
+          "ndcg": 0.03317442694892512,
+          "coverage": 0.014072546403008613,
+          "diversity": 0.8058879838485101,
+          "top100_share": 0.36447368421052634,
+          "users": 152.0
+        },
+        "20": {
+          "precision": 0.012171052631578949,
+          "recall": 0.06206140350877193,
+          "map": 0.018154904064588664,
+          "ndcg": 0.042115715612692874,
+          "coverage": 0.01868251850054592,
+          "diversity": 0.8110764301103637,
+          "top100_share": 0.3398026315789474,
+          "users": 152.0
+        }
+      },
+      "active": {
+        "5": {
+          "precision": 0.06341463414634146,
+          "recall": 0.008914194110412143,
+          "map": 0.03531707317073171,
+          "ndcg": 0.058870796774802,
+          "coverage": 0.01771199805895912,
+          "diversity": 0.8037237708091367,
+          "top100_share": 0.3014634146341464,
+          "users": 205.0
+        },
+        "10": {
+          "precision": 0.051707317073170736,
+          "recall": 0.014638803086966377,
+          "map": 0.02325241966705381,
+          "ndcg": 0.051729568537886766,
+          "coverage": 0.026810627198835375,
+          "diversity": 0.80922286746677,
+          "top100_share": 0.2604878048780488,
+          "users": 205.0
+        },
+        "20": {
+          "precision": 0.04463414634146342,
+          "recall": 0.026908707821502998,
+          "map": 0.015807345645615548,
+          "ndcg": 0.0490306619525918,
+          "coverage": 0.03809292733228194,
+          "diversity": 0.8123223589276221,
+          "top100_share": 0.2319512195121951,
+          "users": 205.0
+        }
+      },
+      "middle": {
+        "5": {
+          "precision": 0.01810344827586207,
+          "recall": 0.012093776862379403,
+          "map": 0.009191810344827588,
+          "ndcg": 0.017930496875037585,
+          "coverage": 0.012374135630231712,
+          "diversity": 0.7955292145593871,
+          "top100_share": 0.356896551724138,
+          "users": 232.0
+        },
+        "10": {
+          "precision": 0.013362068965517244,
+          "recall": 0.016860182819801693,
+          "map": 0.006254980680011468,
+          "ndcg": 0.016968024074459312,
+          "coverage": 0.016377532451777265,
+          "diversity": 0.8078168141458371,
+          "top100_share": 0.3400862068965517,
+          "users": 232.0
+        },
+        "20": {
+          "precision": 0.014008620689655173,
+          "recall": 0.033251856658163374,
+          "map": 0.007072811419098587,
+          "ndcg": 0.024024504305730186,
+          "coverage": 0.024626956205265074,
+          "diversity": 0.8161409450350013,
+          "top100_share": 0.31443965517241373,
+          "users": 232.0
+        }
+      }
+    },
+    "als": {
+      "all": {
+        "5": {
+          "precision": 0.06281833616298811,
+          "recall": 0.03508153969412701,
+          "map": 0.03810035842293907,
+          "ndcg": 0.06360776633382706,
+          "coverage": 0.07193982773262161,
+          "diversity": 0.8026954482981647,
+          "top100_share": 0.5056027164685909,
+          "users": 589.0
+        },
+        "10": {
+          "precision": 0.06010186757215621,
+          "recall": 0.06547174820070488,
+          "map": 0.03398929778790721,
+          "ndcg": 0.07311652878177322,
+          "coverage": 0.09887176998665534,
+          "diversity": 0.8050420909447508,
+          "top100_share": 0.469949066213922,
+          "users": 589.0
+        },
+        "20": {
+          "precision": 0.05322580645161291,
+          "recall": 0.11767013783474418,
+          "map": 0.03520303759482438,
+          "ndcg": 0.08998751176220203,
+          "coverage": 0.13259735533179667,
+          "diversity": 0.8081152955058326,
+          "top100_share": 0.4134974533106961,
+          "users": 589.0
+        }
+      },
+      "short": {
+        "5": {
+          "precision": 0.04210526315789474,
+          "recall": 0.05866228070175438,
+          "map": 0.03278143274853801,
+          "ndcg": 0.05366596659360294,
+          "coverage": 0.03748635205629019,
+          "diversity": 0.7875232351712615,
+          "top100_share": 0.5697368421052631,
+          "users": 152.0
+        },
+        "10": {
+          "precision": 0.03486842105263158,
+          "recall": 0.10614035087719298,
+          "map": 0.040484414160401,
+          "ndcg": 0.07455798130430139,
+          "coverage": 0.05774596627441465,
+          "diversity": 0.7932318960279486,
+          "top100_share": 0.5263157894736842,
+          "users": 152.0
+        },
+        "20": {
+          "precision": 0.029605263157894735,
+          "recall": 0.17708333333333334,
+          "map": 0.04888572697201455,
+          "ndcg": 0.10064914274820445,
+          "coverage": 0.08686157952201869,
+          "diversity": 0.8023042754413945,
+          "top100_share": 0.4753289473684211,
+          "users": 152.0
+        }
+      },
+      "active": {
+        "5": {
+          "precision": 0.07902439024390244,
+          "recall": 0.011954059111514342,
+          "map": 0.04744715447154472,
+          "ndcg": 0.07276455548454051,
+          "coverage": 0.050224432852116946,
+          "diversity": 0.8050358110723965,
+          "top100_share": 0.3931707317073171,
+          "users": 205.0
+        },
+        "10": {
+          "precision": 0.08341463414634147,
+          "recall": 0.02895275538405226,
+          "map": 0.03590828924162257,
+          "ndcg": 0.07698481494815824,
+          "coverage": 0.07278903311901007,
+          "diversity": 0.810836792235166,
+          "top100_share": 0.3692682926829268,
+          "users": 205.0
+        },
+        "20": {
+          "precision": 0.07439024390243902,
+          "recall": 0.05050413404835919,
+          "map": 0.025915437766235852,
+          "ndcg": 0.07608316686908737,
+          "coverage": 0.1050588378017712,
+          "diversity": 0.8118278966077425,
+          "top100_share": 0.31512195121951225,
+          "users": 205.0
+        }
+      },
+      "middle": {
+        "5": {
+          "precision": 0.06206896551724137,
+          "recall": 0.04006800903152456,
+          "map": 0.03332614942528736,
+          "ndcg": 0.062030230922696945,
+          "coverage": 0.041004488657042336,
+          "diversity": 0.8105678708264915,
+          "top100_share": 0.5629310344827586,
+          "users": 232.0
+        },
+        "10": {
+          "precision": 0.05603448275862069,
+          "recall": 0.0710957392377204,
+          "map": 0.028038216164499006,
+          "ndcg": 0.06875403116309557,
+          "coverage": 0.06041489748877836,
+          "diversity": 0.8076594869051766,
+          "top100_share": 0.5219827586206897,
+          "users": 232.0
+        },
+        "20": {
+          "precision": 0.05,
+          "recall": 0.13809352171587946,
+          "map": 0.03444523233416807,
+          "ndcg": 0.0952884720777888,
+          "coverage": 0.08989445590197744,
+          "diversity": 0.8086419844019662,
+          "top100_share": 0.4599137931034482,
+          "users": 232.0
+        }
+      }
+    }
+  },
+  "global_split": {
+    "cutoff": "2016-03-22 08:26:11",
+    "n_train": 80668,
+    "n_test": 20168,
+    "n_users": 28,
+    "metrics": {
+      "popular": {
+        "all": {
+          "10": {
+            "precision": 0.075,
+            "recall": 0.034980900721003995,
+            "map": 0.053853458049886616,
+            "ndcg": 0.08143305013595434,
+            "coverage": 0.008389475022244821,
+            "diversity": 0.7881059460821366,
+            "top100_share": 0.9464285714285714,
+            "users": 28.0
+          }
+        },
+        "short": {
+          "10": {
+            "precision": 0.17777777777777778,
+            "recall": 0.07908760583459379,
+            "map": 0.1277910052910053,
+            "ndcg": 0.1711415685260787,
+            "coverage": 0.002542265158256006,
+            "diversity": 0.7895238095238096,
+            "top100_share": 1.0,
+            "users": 9.0
+          }
+        },
+        "active": {
+          "10": {
+            "precision": 0.00625,
+            "recall": 0.002840909090909091,
+            "map": 0.00625,
+            "ndcg": 0.012944830292970503,
+            "coverage": 0.00826236176433202,
+            "diversity": 0.784987323633157,
+            "top100_share": 0.90625,
+            "users": 16.0
+          }
+        },
+        "middle": {
+          "10": {
+            "precision": 0.13333333333333333,
+            "recall": 0.07407407407407407,
+            "map": 0.08592592592592592,
+            "ndcg": 0.1775780007948282,
+            "coverage": 0.0017795856107792043,
+            "diversity": 0.8004850088183422,
+            "top100_share": 1.0,
+            "users": 3.0
+          }
+        }
+      },
+      "content": {
+        "all": {
+          "10": {
+            "precision": 0.0071428571428571435,
+            "recall": 0.0034090909090909094,
+            "map": 0.0011904761904761904,
+            "ndcg": 0.005428367516759555,
+            "coverage": 0.01690606330240244,
+            "diversity": 0.3117951625094482,
+            "top100_share": 0.017857142857142856,
+            "users": 28.0
+          }
+        },
+        "short": {
+          "10": {
+            "precision": 0.011111111111111112,
+            "recall": 0.005555555555555556,
+            "map": 0.001851851851851852,
+            "ndcg": 0.008690847232141306,
+            "coverage": 0.009152154569721621,
+            "diversity": 0.35305898491083676,
+            "top100_share": 0.011111111111111112,
+            "users": 9.0
+          }
+        },
+        "active": {
+          "10": {
+            "precision": 0.00625,
+            "recall": 0.002840909090909091,
+            "map": 0.0010416666666666667,
+            "ndcg": 0.004611041586249738,
+            "coverage": 0.010423287148849625,
+            "diversity": 0.2867294973544974,
+            "top100_share": 0.025,
+            "users": 16.0
+          }
+        },
+        "middle": {
+          "10": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "map": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.003813397737384009,
+            "diversity": 0.321687242798354,
+            "top100_share": 0.0,
+            "users": 3.0
+          }
+        }
+      },
+      "svd": {
+        "all": {
+          "10": {
+            "precision": 0.05000000000000001,
+            "recall": 0.014130738249268174,
+            "map": 0.016798469387755106,
+            "ndcg": 0.047562966359070626,
+            "coverage": 0.01283843904919283,
+            "diversity": 0.7711936255983874,
+            "top100_share": 0.1821428571428572,
+            "users": 28.0
+          }
+        },
+        "short": {
+          "10": {
+            "precision": 0.06666666666666667,
+            "recall": 0.020804777551765505,
+            "map": 0.024814814814814817,
+            "ndcg": 0.06972041483377914,
+            "coverage": 0.005592983348163214,
+            "diversity": 0.7640250832843426,
+            "top100_share": 0.32222222222222224,
+            "users": 9.0
+          }
+        },
+        "active": {
+          "10": {
+            "precision": 0.04375,
+            "recall": 0.010711289748536391,
+            "map": 0.014397321428571428,
+            "ndcg": 0.03966581130230693,
+            "coverage": 0.010677513664675226,
+            "diversity": 0.7782275132275133,
+            "top100_share": 0.1,
+            "users": 16.0
+          }
+        },
+        "middle": {
+          "10": {
+            "precision": 0.03333333333333333,
+            "recall": 0.012345679012345678,
+            "map": 0.005555555555555556,
+            "ndcg": 0.02320878123768481,
+            "coverage": 0.002796491674081607,
+            "diversity": 0.7551851851851851,
+            "top100_share": 0.20000000000000004,
+            "users": 3.0
+          }
+        }
+      },
+      "als": {
+        "all": {
+          "10": {
+            "precision": 0.06428571428571428,
+            "recall": 0.02822716766611777,
+            "map": 0.026568877551020408,
+            "ndcg": 0.05513877085824481,
+            "coverage": 0.024659972035083258,
+            "diversity": 0.8159337708147232,
+            "top100_share": 0.40714285714285714,
+            "users": 28.0
+          }
+        },
+        "short": {
+          "10": {
+            "precision": 0.08888888888888889,
+            "recall": 0.046753246753246755,
+            "map": 0.037041446208112866,
+            "ndcg": 0.07121971986032187,
+            "coverage": 0.00889792805389602,
+            "diversity": 0.8183343131491279,
+            "top100_share": 0.5777777777777778,
+            "users": 9.0
+          }
+        },
+        "active": {
+          "10": {
+            "precision": 0.025,
+            "recall": 0.0045803235984862726,
+            "map": 0.0066319444444444455,
+            "ndcg": 0.02102389215206429,
+            "coverage": 0.01690606330240244,
+            "diversity": 0.8198875160333494,
+            "top100_share": 0.30624999999999997,
+            "users": 16.0
+          }
+        },
+        "middle": {
+          "10": {
+            "precision": 0.19999999999999998,
+            "recall": 0.09876543209876543,
+            "map": 0.10148148148148146,
+            "ndcg": 0.18884194361830986,
+            "coverage": 0.0035591712215584086,
+            "diversity": 0.7876455026455026,
+            "top100_share": 0.43333333333333335,
+            "users": 3.0
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "userId": 564,
+      "segment": "active",
+      "train_ratings": 126,
+      "top_genres": [
+        {
+          "genre": "Comedy",
+          "share": 0.475
+        },
+        {
+          "genre": "Romance",
+          "share": 0.149
+        },
+        {
+          "genre": "Action",
+          "share": 0.079
+        }
+      ],
+      "history": [
+        {
+          "movieId": 81537,
+          "title": "Due Date (2010)",
+          "genres": "Comedy",
+          "rating": 4.0
+        },
+        {
+          "movieId": 90522,
+          "title": "Johnny English Reborn (2011)",
+          "genres": "Adventure|Comedy|Thriller",
+          "rating": 4.0
+        },
+        {
+          "movieId": 85367,
+          "title": "Just Go with It (2011)",
+          "genres": "Comedy|Romance",
+          "rating": 4.0
+        },
+        {
+          "movieId": 1265,
+          "title": "Groundhog Day (1993)",
+          "genres": "Comedy|Fantasy|Romance",
+          "rating": 5.0
+        },
+        {
+          "movieId": 151315,
+          "title": "Ride Along 2 (2016)",
+          "genres": "Action|Comedy",
+          "rating": 4.0
+        },
+        {
+          "movieId": 108156,
+          "title": "Ride Along (2014)",
+          "genres": "Action|Comedy",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2012,
+          "title": "Back to the Future Part III (1990)",
+          "genres": "Adventure|Comedy|Sci-Fi|Western",
+          "rating": 4.0
+        },
+        {
+          "movieId": 94677,
+          "title": "Dictator, The (2012)",
+          "genres": "Comedy",
+          "rating": 5.0
+        }
+      ],
+      "recs": {
+        "popular": [
+          {
+            "movieId": 296,
+            "title": "Pulp Fiction (1994)",
+            "genres": "Comedy|Crime|Drama|Thriller",
+            "score": 272.0418,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 2571,
+            "title": "Matrix, The (1999)",
+            "genres": "Action|Sci-Fi|Thriller",
+            "score": 261.042,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 593,
+            "title": "Silence of the Lambs, The (1991)",
+            "genres": "Crime|Horror|Thriller",
+            "score": 253.0417,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 260,
+            "title": "Star Wars: Episode IV - A New Hope (1977)",
+            "genres": "Action|Adventure|Sci-Fi",
+            "score": 237.0423,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 110,
+            "title": "Braveheart (1995)",
+            "genres": "Action|Drama|War",
+            "score": 225.0402,
+            "in_test": false,
+            "test_rating": null
+          }
+        ],
+        "content": [
+          {
+            "movieId": 18,
+            "title": "Four Rooms (1995)",
+            "genres": "Comedy",
+            "score": 0.81,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 135,
+            "title": "Down Periscope (1996)",
+            "genres": "Comedy",
+            "score": 0.81,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 141,
+            "title": "Birdcage, The (1996)",
+            "genres": "Comedy",
+            "score": 0.81,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 248,
+            "title": "Houseguest (1994)",
+            "genres": "Comedy",
+            "score": 0.81,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 275,
+            "title": "Mixed Nuts (1994)",
+            "genres": "Comedy",
+            "score": 0.81,
+            "in_test": false,
+            "test_rating": null
+          }
+        ],
+        "svd": [
+          {
+            "movieId": 904,
+            "title": "Rear Window (1954)",
+            "genres": "Mystery|Thriller",
+            "score": 4.3927,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 1204,
+            "title": "Lawrence of Arabia (1962)",
+            "genres": "Adventure|Drama|War",
+            "score": 4.3824,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 778,
+            "title": "Trainspotting (1996)",
+            "genres": "Comedy|Crime|Drama",
+            "score": 4.3806,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 750,
+            "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+            "genres": "Comedy|War",
+            "score": 4.3557,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 50,
+            "title": "Usual Suspects, The (1995)",
+            "genres": "Crime|Mystery|Thriller",
+            "score": 4.3325,
+            "in_test": false,
+            "test_rating": null
+          }
+        ],
+        "als": [
+          {
+            "movieId": 2,
+            "title": "Jumanji (1995)",
+            "genres": "Adventure|Children|Fantasy",
+            "score": 0.9731,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 2355,
+            "title": "Bug's Life, A (1998)",
+            "genres": "Adventure|Animation|Children|Comedy",
+            "score": 0.9571,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 1197,
+            "title": "Princess Bride, The (1987)",
+            "genres": "Action|Adventure|Comedy|Fantasy|Romance",
+            "score": 0.9541,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 3755,
+            "title": "Perfect Storm, The (2000)",
+            "genres": "Drama|Thriller",
+            "score": 0.9417,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 7451,
+            "title": "Mean Girls (2004)",
+            "genres": "Comedy",
+            "score": 0.9341,
+            "in_test": true,
+            "test_rating": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "userId": 575,
+      "segment": "short",
+      "train_ratings": 29,
+      "top_genres": [
+        {
+          "genre": "Comedy",
+          "share": 0.4
+        },
+        {
+          "genre": "Crime",
+          "share": 0.15
+        },
+        {
+          "genre": "Thriller",
+          "share": 0.1
+        }
+      ],
+      "history": [
+        {
+          "movieId": 2583,
+          "title": "Cookie's Fortune (1999)",
+          "genres": "Comedy|Drama",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2567,
+          "title": "EDtv (1999)",
+          "genres": "Comedy",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2581,
+          "title": "Never Been Kissed (1999)",
+          "genres": "Comedy|Romance",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2598,
+          "title": "Pushing Tin (1999)",
+          "genres": "Comedy",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2580,
+          "title": "Go (1999)",
+          "genres": "Comedy|Crime",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2506,
+          "title": "Other Sister, The (1999)",
+          "genres": "Comedy|Drama|Romance",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2599,
+          "title": "Election (1999)",
+          "genres": "Comedy",
+          "rating": 4.0
+        },
+        {
+          "movieId": 2568,
+          "title": "Mod Squad, The (1999)",
+          "genres": "Action|Crime",
+          "rating": 4.0
+        }
+      ],
+      "recs": {
+        "popular": [
+          {
+            "movieId": 356,
+            "title": "Forrest Gump (1994)",
+            "genres": "Comedy|Drama|Romance|War",
+            "score": 304.0416,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 318,
+            "title": "Shawshank Redemption, The (1994)",
+            "genres": "Crime|Drama",
+            "score": 284.0442,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 296,
+            "title": "Pulp Fiction (1994)",
+            "genres": "Comedy|Crime|Drama|Thriller",
+            "score": 272.0418,
+            "in_test": true,
+            "test_rating": 5.0
+          },
+          {
+            "movieId": 593,
+            "title": "Silence of the Lambs, The (1991)",
+            "genres": "Crime|Horror|Thriller",
+            "score": 253.0417,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 260,
+            "title": "Star Wars: Episode IV - A New Hope (1977)",
+            "genres": "Action|Adventure|Sci-Fi",
+            "score": 237.0423,
+            "in_test": false,
+            "test_rating": null
+          }
+        ],
+        "content": [
+          {
+            "movieId": 762,
+            "title": "Striptease (1996)",
+            "genres": "Comedy|Crime",
+            "score": 0.6503,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 867,
+            "title": "Carpool (1996)",
+            "genres": "Comedy|Crime",
+            "score": 0.6503,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 1234,
+            "title": "Sting, The (1973)",
+            "genres": "Comedy|Crime",
+            "score": 0.6503,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 3715,
+            "title": "Burglar (1987)",
+            "genres": "Comedy|Crime",
+            "score": 0.6503,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 4291,
+            "title": "Nine to Five (a.k.a. 9 to 5) (1980)",
+            "genres": "Comedy|Crime",
+            "score": 0.6503,
+            "in_test": false,
+            "test_rating": null
+          }
+        ],
+        "svd": [
+          {
+            "movieId": 750,
+            "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+            "genres": "Comedy|War",
+            "score": 4.1602,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 1204,
+            "title": "Lawrence of Arabia (1962)",
+            "genres": "Adventure|Drama|War",
+            "score": 4.1125,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 1276,
+            "title": "Cool Hand Luke (1967)",
+            "genres": "Drama",
+            "score": 4.058,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 7361,
+            "title": "Eternal Sunshine of the Spotless Mind (2004)",
+            "genres": "Drama|Romance|Sci-Fi",
+            "score": 4.024,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 6711,
+            "title": "Lost in Translation (2003)",
+            "genres": "Comedy|Drama|Romance",
+            "score": 4.0051,
+            "in_test": false,
+            "test_rating": null
+          }
+        ],
+        "als": [
+          {
+            "movieId": 1673,
+            "title": "Boogie Nights (1997)",
+            "genres": "Drama",
+            "score": 0.7994,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 3408,
+            "title": "Erin Brockovich (2000)",
+            "genres": "Drama",
+            "score": 0.707,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 2959,
+            "title": "Fight Club (1999)",
+            "genres": "Action|Crime|Drama|Thriller",
+            "score": 0.6446,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 2762,
+            "title": "Sixth Sense, The (1999)",
+            "genres": "Drama|Horror|Mystery",
+            "score": 0.6295,
+            "in_test": false,
+            "test_rating": null
+          },
+          {
+            "movieId": 3578,
+            "title": "Gladiator (2000)",
+            "genres": "Action|Adventure|Drama",
+            "score": 0.5919,
+            "in_test": false,
+            "test_rating": null
+          }
+        ]
+      }
+    }
+  ]
+}
